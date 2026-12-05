@@ -1,0 +1,23 @@
+{
+    'option': 'syntax keyword MplotConstant',
+    'command': 'syntax keyword MplotKeyword',
+    'color': 'syntax keyword MplotColors',
+} lookup!
+
+['mplot' 'keywords']*! lines (tsplit) map (:0:) groupBy
+keyValues each.
+    => { 'k': keywordType, 'v': values }
+    @lookup @keywordType get? lineType!
+    @values map. :1: end sortV 10 chunk each.
+        " " join textValues!
+        $"{@lineType} {@textValues}" wl
+    end
+end
+
+
+
+
+
+
+
+
